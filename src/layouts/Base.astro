@@ -8,6 +8,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import { LANG, URLS } from '../config/site';
 import { t } from '../i18n';
+import SpeedInsights from '@vercel/speed-insights/astro';
 
 const d = t(LANG);
 ---
@@ -30,5 +31,6 @@ const d = t(LANG);
     <script>
       import '../scripts/reveal';
     </script>
+    <SpeedInsights />
   </body>
 </html>
