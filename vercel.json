@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "SITE_EN_URL=https://sok-beauty-site-test.vercel.app SITE_RU_URL=https://sok-beauty-site-test.vercel.app/ru npm run build && cp -R dist/en/. dist/ && cp -R dist/ru/_astro/. dist/_astro/",
+  "outputDirectory": "dist"
+}
