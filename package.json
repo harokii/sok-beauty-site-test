@@ -1,0 +1,24 @@
+{
+  "dependencies": {
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/noto-serif-display": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "name": "sok-beauty",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/build.mjs",
+    "check": "astro check",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  }
+}

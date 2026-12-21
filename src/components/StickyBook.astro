@@ -1,0 +1,16 @@
+---
+import { LANG } from '../config/site';
+import { SALON } from '../data/salon';
+import { t } from '../i18n';
+---
+<a class="btn sticky-book" href={SALON.bookingUrl} target="_blank" rel="noopener">{t(LANG).nav.book}</a>
+
+<script>
+  import '../scripts/sticky';
+</script>
+
+<style>
+  .sticky-book { position: fixed; z-index: 9; left: 20px; right: 20px; bottom: 16px; }
+  .sticky-book.is-away { display: none; }
+  @media (min-width: 768px) { .sticky-book { display: none; } }
+</style>

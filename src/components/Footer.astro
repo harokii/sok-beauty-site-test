@@ -1,0 +1,44 @@
+---
+import { LANG } from '../config/site';
+import { SALON } from '../data/salon';
+import { t } from '../i18n';
+
+const d = t(LANG);
+---
+<footer>
+  <div class="container grid">
+    <p class="logo">{SALON.name}</p>
+    <nav>
+      <a class="link" href="#services">{d.nav.services}</a>
+      <a class="link" href="#contacts">{d.nav.contacts}</a>
+      <a class="link" href={SALON.bookingUrl} target="_blank" rel="noopener">{d.nav.book}</a>
+    </nav>
+    <div>
+      <p>{SALON.address}</p>
+      <p>{d.about.hours}</p>
+    </div>
+    <div class="reach">
+      <a class="link" href={SALON.phoneHref}>{SALON.phone}</a>
+      <a class="link" href={`https://wa.me/${SALON.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>
+      <a class="link" href={SALON.mapUrl} target="_blank" rel="noopener">{d.footer.map}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--graphite); color: var(--milk); padding-block: 64px 96px; font-size: 14px; }
+  footer :focus-visible { outline-color: var(--milk); }
+  .container { row-gap: 40px; }
+  .container > * { grid-column: 1 / -1; }
+  .logo { font: 600 14px/1 var(--font-text); letter-spacing: .18em; text-transform: uppercase; }
+  nav, .reach { display: flex; flex-direction: column; align-items: flex-start; }
+  .link { min-height: 44px; min-width: 44px; line-height: 28px; }
+
+  @media (min-width: 768px) {
+    footer { padding-block: 64px; }
+    .container > * { grid-column: span 2; }
+  }
+  @media (min-width: 1200px) {
+    .container > * { grid-column: span 3; }
+  }
+</style>

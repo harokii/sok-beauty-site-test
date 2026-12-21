@@ -1,0 +1,17 @@
+---
+const waves = [0, 1, 2, 3, 4].map((i) => `M-200 ${80 + i * 90}C200 ${i * 90} 500 ${200 + i * 90} 900 ${90 + i * 90}S1500 ${40 + i * 90} 1800 ${130 + i * 90}`);
+---
+<div class="backdrop" aria-hidden="true">
+  <svg viewBox="0 0 1440 600" preserveAspectRatio="none">
+    {waves.map((path) => <path d={path} />)}
+  </svg>
+</div>
+
+<style>
+  .backdrop { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  svg { width: 100%; height: 100%; fill: none; stroke: var(--wood); stroke-width: 1; opacity: .22; }
+  @media (prefers-reduced-motion: no-preference) {
+    svg { animation: flow 18s ease-in-out infinite alternate; }
+  }
+  @keyframes flow { from { transform: translate(-3%, -12px) scale(1.08); } to { transform: translate(3%, 12px) scale(1.08); } }
+</style>

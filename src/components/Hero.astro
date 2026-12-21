@@ -1,0 +1,60 @@
+---
+import { LANG } from '../config/site';
+import { SALON } from '../data/salon';
+import { t } from '../i18n';
+import Photo from './Photo.astro';
+
+const d = t(LANG);
+---
+<section class="hero">
+  <div class="hero-photo">
+    <Photo id="panorama" alt={d.photo.panorama} priority sizes="100vw" />
+  </div>
+  <div class="container">
+    <div class="hero-text">
+      <p class="eyebrow" data-reveal="text">{d.hero.eyebrow}</p>
+      <h1>
+        <span class="line" data-reveal="text">{d.hero.titleLead}</span>
+        <em class="line" data-reveal="text" style="--delay:.12s">{d.hero.titleAccent}</em>
+      </h1>
+      <p class="lead" data-reveal="text" style="--delay:.24s">{d.hero.text}</p>
+      <div class="actions" data-reveal="text" style="--delay:.36s">
+        <a class="btn" href={SALON.bookingUrl} target="_blank" rel="noopener">{d.hero.cta}</a>
+        <a class="btn ghost" href="#services">{d.hero.link}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Фото занимает весь первый экран под шапкой, текст с кнопками — по центру высоты. */
+  .hero { position: relative; display: flex; align-items: center; margin-top: -84px; min-height: max(620px, 100svh); color: var(--milk); background: var(--graphite); }
+  :global(.no-js) .hero { margin-top: 0; }
+  .hero-photo { position: absolute; inset: 0; overflow: hidden; }
+  .hero-photo :global(.photo) { height: 100%; }
+  .hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(24 20 16 / .45), transparent 22%), linear-gradient(90deg, rgb(24 20 16 / .82), rgb(24 20 16 / .55) 55%, rgb(24 20 16 / .25)); }
+  .hero .container { position: relative; padding-block: 100px 72px; }
+  .hero-text { max-width: 620px; }
+  .eyebrow { color: var(--milk); }
+  h1 { margin-block: 16px 20px; }
+  .line { display: block; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .actions .btn { border-color: var(--milk); background: var(--milk); color: var(--graphite); min-width: 160px; }
+  .actions .btn:hover { background: var(--stone); }
+  .actions .ghost { background: transparent; color: var(--milk); }
+  .actions .ghost:hover { background: rgb(244 238 228 / .18); }
+  .hero :global(:focus-visible) { outline-color: var(--milk); }
+  /* Телефон боком: всё ужимается, чтобы кнопки остались на экране. */
+  @media (max-height: 560px) {
+    .hero { min-height: 100svh; }
+    .hero .container { padding-block: 84px 16px; }
+    .hero-text { max-width: none; }
+    .eyebrow { display: none; }
+    h1 { margin-block: 0 8px; font-size: 40px; }
+    .actions { margin-top: 16px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-photo :global(img) { animation: drift 24s ease-in-out infinite alternate; }
+  }
+  @keyframes drift { from { scale: 1; } to { scale: 1.09; translate: -1.5% -1%; } }
+</style>

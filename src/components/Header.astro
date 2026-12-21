@@ -1,0 +1,104 @@
+---
+import { LANG, URLS } from '../config/site';
+import { SALON } from '../data/salon';
+import { t } from '../i18n';
+
+const d = t(LANG);
+const other = LANG === 'en' ? 'ru' : 'en';
+const links = [
+  { href: '#services', label: d.nav.services },
+  { href: '#price-list', label: d.nav.prices },
+  { href: '#contacts', label: d.nav.contacts },
+];
+---
+<header class="site">
+  <div class="container bar">
+    <a class="logo" href="#top">{SALON.name}</a>
+    <nav class="links">
+      {links.map((l) => <a class="link" href={l.href}>{l.label}</a>)}
+    </nav>
+    <p class="phone"><a href={SALON.phoneHref}>{SALON.phone}</a><span>{d.nav.city}</span></p>
+    <div class="actions">
+      <a class="icon" href={`https://wa.me/${SALON.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.800z" /></svg>
+      </a>
+      <a class="icon" href={SALON.mapUrl} target="_blank" rel="noopener" aria-label={d.footer.map}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z" /><circle cx="12" cy="9.500" r="2.500" /></svg>
+      </a>
+      <a class="link lang" data-lang href={`${URLS[other]}/`} hreflang={other} lang={other}>{other.toUpperCase()}</a>
+      <a class="btn book" href={SALON.bookingUrl} target="_blank" rel="noopener">{d.nav.book}</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu">{d.nav.menu}</button>
+    </div>
+  </div>
+</header>
+
+<dialog id="menu" aria-label={d.nav.menu}>
+  <div class="container">
+    <button class="burger close" type="button">{d.nav.close}</button>
+    <nav>
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href={SALON.bookingUrl} target="_blank" rel="noopener">{d.nav.book}</a>
+    </nav>
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/header';
+</script>
+
+<style>
+  /* Плавающая стеклянная панель: над фото тёмная, после прокрутки светлеет. */
+  .site { position: sticky; top: 0; z-index: 10; height: 84px; padding-top: 12px; pointer-events: none; }
+  .bar {
+    --ink: var(--milk); --soft: rgb(244 238 228 / .75); --line: rgb(244 238 228 / .24);
+    pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    width: calc(100% - 24px); max-width: 1400px; height: 64px; margin-inline: auto; padding: 0 8px 0 24px;
+    color: var(--ink); background: rgb(36 28 22 / .42); border: 1px solid var(--line); border-radius: 20px;
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    transition: background-color .45s var(--ease), color .45s var(--ease), border-color .45s, box-shadow .45s, height .45s var(--ease);
+  }
+  .site.is-scrolled .bar, :global(.no-js) .bar {
+    --ink: var(--graphite); --soft: var(--muted); --line: var(--stone);
+    background: rgb(250 247 242 / .9); box-shadow: 0 12px 32px rgb(43 42 39 / .12);
+  }
+  .site.is-scrolled .bar { height: 58px; }
+  .bar :global(:focus-visible) { outline-color: var(--ink); }
+  .logo { font: 600 14px/1 var(--font-text); letter-spacing: .18em; text-transform: uppercase; text-decoration: none; padding-block: 16px; white-space: nowrap; }
+  .links { display: flex; gap: 28px; font-size: 14px; margin-right: auto; margin-left: 24px; white-space: nowrap; }
+  .phone { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+  .phone a { text-decoration: none; letter-spacing: .04em; padding-block: 8px; }
+  .phone span { font-size: 12px; color: var(--soft); }
+  .actions { display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 16px; }
+  .icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; transition: background-color .25s; }
+  .icon:hover { background: var(--line); }
+  .icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.500; stroke-linejoin: round; }
+  .lang { font-size: 12px; font-weight: 600; letter-spacing: .12em; min-width: 44px; min-height: 44px; text-align: center; line-height: 28px; }
+  .book { min-height: 40px; border-radius: 12px; border-color: var(--ink); background: var(--ink); color: var(--graphite); transition: background-color .45s, color .45s, border-color .45s; }
+  .site.is-scrolled .book, :global(.no-js) .book { color: var(--milk); }
+  .book:hover { background: var(--olive); border-color: var(--olive); color: var(--milk); }
+  .burger {
+    display: none; min-height: 44px; min-width: 44px; padding: 0 8px; border: 0; background: none; color: inherit;
+    font: 600 12px/1 var(--font-text); letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+  }
+  dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 24px 0; border: 0; background: var(--milk); color: var(--graphite); }
+  dialog nav { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+  dialog nav a { font: 300 32px/1.4 var(--font-head); text-decoration: none; }
+  dialog .close { display: block; margin-left: auto; }
+  :global(body:has(dialog[open])) { overflow: hidden; }
+
+  @media (max-width: 1199px) {
+    .bar { padding-left: 16px; }
+    .links { gap: 14px; margin-left: 0; font-size: 13px; }
+    .phone, .icon { display: none; }
+    .book { padding-inline: 14px; }
+  }
+  @media (max-width: 767px) {
+    .links, .book { display: none; }
+    .burger { display: inline-block; }
+    /* Без JavaScript ссылки видны строкой, а кнопка меню не нужна. */
+    :global(.no-js) .site, :global(.no-js) .bar { height: auto; }
+    :global(.no-js) .bar { flex-wrap: wrap; padding-block: 8px; }
+    :global(.no-js) .links { display: flex; order: 3; width: 100%; gap: 16px; }
+    :global(.no-js) .actions .burger { display: none; }
+  }
+</style>

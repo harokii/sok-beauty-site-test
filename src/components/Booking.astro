@@ -1,0 +1,43 @@
+---
+import { LANG } from '../config/site';
+import { SALON } from '../data/salon';
+import { t } from '../i18n';
+import Backdrop from './Backdrop.astro';
+import Slider from './Slider.astro';
+
+const b = t(LANG).booking;
+---
+<section id="booking" class="section">
+  <Backdrop />
+  <div class="container">
+    <div class="panel">
+    <div class="side">
+    <div class="intro">
+      <h2 data-reveal="text">{b.title}</h2>
+      <p>{b.text}</p>
+      <a class="btn" href={SALON.bookingUrl} target="_blank" rel="noopener">{b.cta}</a>
+      <p class="note">{b.note}</p>
+      <p class="fallback">
+        {b.fallback}: <a class="link" href={`https://wa.me/${SALON.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>,
+        <a class="link" href={SALON.phoneHref}>{SALON.phone}</a>
+      </p>
+    </div>
+    </div>
+    <Slider />
+    </div>
+  </div>
+</section>
+
+<style>
+  #booking { position: relative; }
+  .container { position: relative; }
+  .panel { display: grid; overflow: hidden; border: 1px solid var(--stone); border-radius: 24px; background: #FBF8F2; }
+  .side { display: flex; align-items: center; padding: 24px; }
+  .intro p { margin-top: 16px; }
+  .btn { margin-top: 32px; min-height: 56px; padding-inline: 40px; border-radius: 12px; }
+  .note { font-size: 14px; color: var(--muted); }
+  .fallback { padding-top: 16px; border-top: 1px solid var(--stone); font-size: 14px; }
+  .fallback .link { min-height: 44px; min-width: 44px; padding-block: 10px; }
+  @media (min-width: 768px) { .side { padding: 40px; } }
+  @media (min-width: 1200px) { .panel { grid-template-columns: 5fr 7fr; } }
+</style>

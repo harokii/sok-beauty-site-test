@@ -1,0 +1,41 @@
+---
+import { LANG } from '../config/site';
+import { t } from '../i18n';
+import Photo from './Photo.astro';
+
+const d = t(LANG);
+const slides = ['salon', 'hair', 'nails', 'hero'] as const;
+---
+<div class="slider">
+  <div class="track">
+    {slides.map((id) => (
+      <div class="slide"><Photo id={id} alt={d.photo[id]} sizes="(min-width: 1200px) 50vw, 100vw" /></div>
+    ))}
+  </div>
+  <div class="dots" aria-hidden="true">{slides.map((_, i) => <i class={i === 0 ? 'on' : undefined}></i>)}</div>
+  <button type="button" class="prev" aria-label={d.booking.prev}>‹</button>
+  <button type="button" class="next" aria-label={d.booking.next}>›</button>
+</div>
+
+<script>
+  import '../scripts/slider';
+</script>
+
+<style>
+  .slider { position: relative; min-height: 360px; }
+  .track { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; }
+  .slide :global(.photo) { height: 100%; }
+  button {
+    position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border: 0; border-radius: 50%;
+    background: rgb(244 238 228 / .88); color: var(--graphite); font-size: 24px; cursor: pointer; transition: background-color .25s;
+  }
+  button:hover { background: var(--milk); }
+  .dots { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+  .dots i { width: 6px; height: 6px; border-radius: 3px; background: rgb(244 238 228 / .6); box-shadow: 0 0 4px rgb(0 0 0 / .4); transition: width .3s var(--ease), background-color .3s; }
+  .dots i.on { width: 22px; background: var(--milk); }
+  .prev { left: 12px; }
+  .next { right: 12px; }
+  @media (min-width: 768px) { .slider { min-height: 520px; } }
+  :global(.no-js) button, :global(.no-js) .dots { display: none; }
+</style>

@@ -1,0 +1,118 @@
+---
+import { LANG } from '../config/site';
+import { DIRECTIONS, GROUPS, groupPrice, SALON, SERVICES } from '../data/salon';
+import { t } from '../i18n';
+import Backdrop from './Backdrop.astro';
+
+const d = t(LANG);
+---
+<section id="services" class="section">
+  <Backdrop />
+  <div class="container">
+    <div class="head">
+      <div>
+        <p class="eyebrow">{d.services.eyebrow}</p>
+        <h2 data-reveal="text">{d.services.title}</h2>
+      </div>
+      <a class="link" href={SALON.bookingUrl} target="_blank" rel="noopener">{d.services.all}</a>
+    </div>
+
+    <div class="cards">
+      {GROUPS.map((g, i) => {
+        return (
+          <a class={`card ${g.id}`} href="#booking" data-reveal="text" style={`--delay:${i * 0.12}s`}>
+            <span class="pattern" aria-hidden="true"></span>
+            <span class="number" aria-hidden="true">{`0${i + 1}`}</span>
+            <span class="title">{d.services.groups[g.id].title}</span>
+            <span class="text">{d.services.groups[g.id].text}</span>
+            <span class="foot">
+              <span>{d.services.price(groupPrice(g.id))}</span>
+              <span class="arrow" role="img" aria-label={d.services.book}>›</span>
+            </span>
+          </a>
+        );
+      })}
+    </div>
+
+    <div id="price-list" class="grid">
+      <div class="tabs" aria-label={d.services.title}>
+        {DIRECTIONS.map((dir) => (
+          <button type="button" id={`tab-${dir}`} data-tab={dir} aria-controls={`panel-${dir}`}>{d.directions[dir]}</button>
+        ))}
+      </div>
+      <div class="groups">
+        {DIRECTIONS.map((dir) => (
+          <div id={`panel-${dir}`} data-direction={dir} class="group">
+            <p class="eyebrow group-title">{d.directions[dir]}</p>
+            {SERVICES.filter((s) => s.direction === dir).map((s) => (
+              <a class="row" href="#booking" data-service={s.id}>
+                <span class="name">{d.service[s.id]}</span>
+                <span class="price">{d.services.price(s.priceFrom)}</span>
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/services';
+</script>
+
+<style>
+  #services { position: relative; }
+  .container { position: relative; }
+  .head .link { min-height: 44px; padding-block: 10px; }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .cards { display: grid; gap: 16px; margin-block: 32px 56px; }
+  .card {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
+    min-height: 300px; padding: 24px; border: 1px solid var(--stone); border-radius: 24px;
+    background: #FBF8F2; text-decoration: none;
+  }
+  .card.is-visible { transition: opacity .9s var(--ease) var(--delay), transform .4s var(--ease), box-shadow .4s, border-color .4s; }
+  .card:hover { border-color: var(--wood); box-shadow: 0 18px 40px rgb(43 42 39 / .12); }
+  @media (prefers-reduced-motion: no-preference) { :global(.js) .card.is-visible:hover { transform: translateY(-6px); } }
+  /* Узор шире карточки, чтобы при сдвиге не было краёв. */
+  .pattern { position: absolute; inset: -40px; opacity: .5; transition: translate 1.2s var(--ease); -webkit-mask: linear-gradient(#000 20%, transparent 85%); mask: linear-gradient(#000 20%, transparent 85%); }
+  .card:hover .pattern { translate: 24px 0; }
+  .hair .pattern { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60'%3E%3Cpath d='M0 30Q60 0 120 30T240 30' fill='none' stroke='%239A7250'/%3E%3C/svg%3E"); }
+  .nails .pattern { background: radial-gradient(var(--wood) 2px, transparent 2.5px) 0 0 / 36px 36px; }
+  .face .pattern { background: repeating-linear-gradient(35deg, var(--wood) 0 1px, transparent 1px 18px); }
+  .card > :not(.pattern) { position: relative; }
+  .number { position: absolute !important; top: 24px; left: 24px; font: 300 64px/1 var(--font-text); color: var(--wood); }
+  .title { font: 300 var(--h3)/1.2 var(--font-head); text-transform: uppercase; letter-spacing: .06em; }
+  .text { color: var(--muted); font-size: 14px; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 14px; }
+  .arrow { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--graphite); color: var(--milk); font-size: 22px; transition: background-color .3s; }
+  .card:hover .arrow { background: var(--olive); }
+  @media (min-width: 768px) {
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+    .card { min-height: 380px; }
+  }
+
+  .tabs, .groups { grid-column: 1 / -1; }
+  /* Отрицательный отступ оставляет место обводке фокуса и не сдвигает фильтр от края колонки. */
+  .tabs { display: flex; gap: 24px; overflow-x: auto; margin: 0 -4px 24px; padding: 4px; }
+  .tabs button {
+    flex: none; min-height: 44px; min-width: 44px; padding: 0; border: 0; border-bottom: 1px solid transparent;
+    background: none; color: var(--muted); font: 400 14px var(--font-text); text-align: left; cursor: pointer;
+  }
+  .tabs button:hover { color: var(--graphite); }
+  .tabs button[aria-selected='true'] { color: var(--olive); border-bottom-color: currentColor; }
+  .row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding-block: 16px; border-bottom: 1px solid var(--wood); text-decoration: none;
+    transition: padding .3s, color .3s;
+  }
+  .row:hover { color: var(--olive); }
+  @media (prefers-reduced-motion: no-preference) { .row:hover { padding-left: 12px; } }
+  .name { font: 300 var(--h3)/1.2 var(--font-head); }
+  .price { flex: none; max-width: 45%; text-align: right; font-variant-numeric: tabular-nums; }
+  :global(.js) .group-title { display: none; }
+  :global(.no-js) .tabs { display: none; }
+  :global(.no-js) .group-title { margin-top: 40px; }
+
+</style>

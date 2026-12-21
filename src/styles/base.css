@@ -1,0 +1,56 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  background: var(--milk);
+  color: var(--graphite);
+  font: 300 var(--body)/1.65 var(--font-text);
+}
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 300; text-wrap: balance; }
+h1 { font-size: var(--h1); line-height: 1.05; }
+h2 { font-size: var(--h2); line-height: 1.1; }
+h3 { font-size: var(--h3); line-height: 1.2; }
+p { max-width: 65ch; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+
+.container { width: calc(100% - 2 * var(--margin)); max-width: 1280px; margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
+.section { padding-block: var(--space-section); }
+.eyebrow { font: 400 12px/1.5 var(--font-text); letter-spacing: .18em; text-transform: uppercase; color: var(--olive); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 8px 24px;
+  border: 1px solid var(--graphite); border-radius: 2px;
+  background: var(--graphite); color: var(--milk);
+  font: 600 12px/1 var(--font-text); letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+  cursor: pointer;
+  transition: background-color .25s, border-color .25s;
+}
+.btn:hover { background: var(--olive); border-color: var(--olive); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { background: var(--stone); border-color: var(--stone); color: var(--muted); cursor: default; }
+
+.link {
+  display: inline-block; padding-block: 8px; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size .35s;
+}
+.link:hover { background-size: 100% 1px; }
+
+/* Анимации только при наличии JavaScript и если пользователь их не отключил. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal='text'] { opacity: 0; transform: translateY(24px); }
+  .js [data-reveal='text'].is-visible {
+    opacity: 1; transform: none;
+    transition: opacity .9s var(--ease) var(--delay, 0s), transform .9s var(--ease) var(--delay, 0s);
+  }
+  /* Обрезается содержимое, а не обёртка: полностью обрезанный элемент не считается видимым. */
+  .js [data-reveal='photo'] > * { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--ease), transform .7s var(--ease); }
+  .js [data-reveal='photo'].is-visible > * { clip-path: inset(0); }
+  a .photo > * { transition: transform .7s var(--ease); }
+  a:hover .photo > * { transform: scale(1.04); }
+}

@@ -1,0 +1,82 @@
+---
+import { LANG } from '../config/site';
+import { SALON } from '../data/salon';
+import { t } from '../i18n';
+import Backdrop from './Backdrop.astro';
+
+const d = t(LANG);
+const c = d.contacts;
+const place = encodeURIComponent(`${SALON.name}, ${SALON.address}`);
+const embed = `https://www.google.com/maps?q=${place}&hl=${LANG}&z=16&output=embed`;
+---
+<section id="contacts" class="section">
+  <Backdrop />
+  <div class="container">
+    <div class="panel">
+      <div class="info">
+        <h2 data-reveal="text">{d.nav.contacts}</h2>
+        <p class="address">{SALON.address}</p>
+        <p class="about">{d.about.text}</p>
+        <a class="route" href={`https://www.google.com/maps/dir/?api=1&destination=${place}`} target="_blank" rel="noopener">
+          <span>{c.route}</span><span class="arrow" aria-hidden="true">›</span>
+        </a>
+        <dl>
+          <div><dt>{c.hoursLabel}</dt><dd>{d.about.hours}</dd></div>
+          <div><dt>{c.phone}</dt><dd><a class="link" href={SALON.phoneHref}>{SALON.phone}</a></dd></div>
+        </dl>
+        <p class="label">{c.reach}</p>
+        <div class="reach">
+          <a href={`https://wa.me/${SALON.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>
+          <a href={SALON.phoneHref}>{d.booking.call}</a>
+          <a href={SALON.mapUrl} target="_blank" rel="noopener">{d.footer.map}</a>
+        </div>
+      </div>
+      <div class="map" data-src={embed} data-title={c.mapTitle}>
+        <span class="pin" aria-hidden="true"></span>
+        <button type="button" class="btn">{c.showMap}</button>
+        <p>{c.mapNote}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/map';
+</script>
+
+<style>
+  #contacts { position: relative; }
+  .container { position: relative; }
+  .panel { display: grid; overflow: hidden; border: 1px solid var(--stone); border-radius: 24px; background: #FBF8F2; }
+  .info { padding: 24px; }
+  .address { margin-top: 16px; font-size: 20px; }
+  .about { margin-top: 8px; color: var(--muted); font-size: 14px; }
+  .route { display: inline-flex; align-items: center; gap: 16px; margin-top: 20px; padding: 4px 4px 4px 20px; border: 1px solid var(--stone); border-radius: 999px; background: #fff; text-decoration: none; }
+  .arrow { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--graphite); color: var(--milk); font-size: 22px; transition: translate .3s; }
+  .route:hover .arrow { translate: 4px 0; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 24px 0; padding-block: 20px; border-block: 1px solid var(--stone); }
+  dt, .label { font-size: 13px; color: var(--muted); }
+  dd { margin: 0; }
+  dd .link { min-height: 44px; padding-block: 10px; }
+  .reach { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .reach a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--stone); border-radius: 12px; background: #fff; text-decoration: none; font-size: 14px; transition: border-color .25s; }
+  .reach a:hover { border-color: var(--wood); }
+  /* До нажатия вместо карты — нарисованные улицы: ни одного запроса наружу. */
+  .map {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    min-height: 360px; padding: 24px; text-align: center;
+    background:
+      repeating-linear-gradient(28deg, transparent 0 70px, #fff 70px 78px),
+      repeating-linear-gradient(-62deg, transparent 0 110px, #fff 110px 116px),
+      var(--stone);
+  }
+  .map p { font-size: 13px; color: var(--muted); background: var(--milk); padding: 4px 12px; border-radius: 999px; }
+  .map :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .pin { width: 28px; height: 28px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--error); box-shadow: inset 0 0 0 8px var(--error), inset 0 0 0 14px var(--milk); }
+  @media (prefers-reduced-motion: no-preference) { .pin { animation: bob 1.8s ease-in-out infinite alternate; } }
+  @keyframes bob { to { translate: 0 -10px; } }
+  :global(.no-js) .map { display: none; }
+  @media (min-width: 768px) { .info { padding: 40px; } }
+  /* Без скрипта карты нет, и пустой колонки под неё тоже. */
+  @media (min-width: 1200px) { :global(.js) .panel { grid-template-columns: 5fr 7fr; } }
+</style>

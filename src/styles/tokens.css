@@ -1,0 +1,30 @@
+:root {
+  --milk: #F4EEE4;
+  --graphite: #2B2A27;
+  --stone: #E5E2DC;
+  --olive: #5F6445;
+  --wood: #9A7250;
+  --muted: #625E57;
+  --error: #9B3B2E;
+
+  --font-head: 'Noto Serif Display', Georgia, serif;
+  --font-text: 'Manrope', system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .6, .2, 1);
+
+  --cols: 4;
+  --margin: 20px;
+  --gutter: 12px;
+  --space-section: 28px;
+  --h1: 44px;
+  --h2: 32px;
+  --h3: 22px;
+  --body: 16px;
+}
+
+@media (min-width: 768px) {
+  :root { --cols: 8; --margin: 40px; --gutter: 20px; --space-section: 36px; --h1: 64px; --h2: 40px; --h3: 24px; --body: 17px; }
+}
+
+@media (min-width: 1200px) {
+  :root { --cols: 12; --margin: 80px; --gutter: 24px; --space-section: 44px; --h1: 88px; --h2: 48px; --h3: 28px; }
+}
